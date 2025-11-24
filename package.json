@@ -1,0 +1,30 @@
+{
+  "name": "jules-node-mcp",
+  "version": "1.0.0",
+  "description": "A google jules node mcp",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZenTide/jules-node-mcp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ZenTide/jules-node-mcp/issues"
+  },
+  "homepage": "https://github.com/ZenTide/jules-node-mcp#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.22.0",
+    "@types/node": "^24.10.1",
+    "google-auth-library": "^10.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "zod": "^3.25.76"
+  }
+}
