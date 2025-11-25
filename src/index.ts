@@ -1,5 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { HttpServerTransport } from '@modelcontextprotocol/sdk/server/http.js';
 import { GoogleAuth } from 'google-auth-library';
 import * as z from 'zod';
 
@@ -63,11 +64,20 @@ server.tool(
   }
 );
 
-// Connect via Stdio
+// Connect based on command-line argument
 const main = async () => {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  console.error('Jules Node MCP Server running on stdio');
+  const transportType = process.argv[2] || 'stdio'; // Default to stdio
+
+  if (transportType === 'http') {
+    const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+    const transport = new HttpServerTransport({ port });
+    await server.connect(transport);
+    console.error(`Jules Node MCP Server running on http://localhost:${port}`);
+  } else {
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+    console.error('Jules Node MCP Server running on stdio');
+  }
 };
 
 main().catch((error) => {
